@@ -1,0 +1,175 @@
+.root {
+  width: 100%;
+}
+
+.group {
+  --_radius: var(--radius-md);
+  --_btn-width: 36px;
+  --_input-px: 8px;
+  --_input-end-pr: 4px;
+  --_slot-pr: 10px;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--_radius);
+  font-family: var(--font-sans);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.group:focus-within {
+  border-color: var(--border-focus);
+}
+
+.group[data-disabled],
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.group[data-invalid],
+.invalid {
+  border-color: var(--status-danger);
+}
+
+.group:is([data-invalid], .invalid):focus-within {
+  border-color: var(--status-danger);
+  outline: 2px solid var(--status-danger-border);
+  outline-offset: 0;
+}
+
+.stepButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--_btn-width);
+  padding: 0;
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.decrement {
+  border-right: 1px solid var(--border-default);
+  border-top-left-radius: calc(var(--_radius) - 1px);
+  border-bottom-left-radius: calc(var(--_radius) - 1px);
+}
+
+.increment {
+  border-left: 1px solid var(--border-default);
+  border-top-right-radius: calc(var(--_radius) - 1px);
+  border-bottom-right-radius: calc(var(--_radius) - 1px);
+}
+
+.stepButton:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .stepButton:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+}
+
+.stepButton:active:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
+  background-color: var(--bg-active);
+  color: var(--text-primary);
+}
+
+.stepButton:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.group:not([data-disabled]):not(.disabled)
+  .stepButton:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+  opacity: 0.45;
+}
+
+.input {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--_input-px);
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.hasEndSlot .input {
+  padding-right: var(--_input-end-pr);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.endSlot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-right: var(--_slot-pr);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Sizes matching Input (32px / 38px / 44px) */
+.sm {
+  --_radius: var(--radius-sm);
+  --_btn-width: 30px;
+  --_input-px: 6px;
+  --_input-end-pr: 2px;
+  --_slot-pr: 8px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.md {
+  --_radius: var(--radius-md);
+  --_btn-width: 36px;
+  --_input-px: 8px;
+  --_input-end-pr: 4px;
+  --_slot-pr: 10px;
+  height: 38px;
+  font-size: 13px;
+}
+
+.lg {
+  --_radius: var(--radius-md);
+  --_btn-width: 40px;
+  --_input-px: 10px;
+  --_input-end-pr: 4px;
+  --_slot-pr: 12px;
+  height: 44px;
+  font-size: 14px;
+}

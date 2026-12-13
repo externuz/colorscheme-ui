@@ -61,6 +61,7 @@ export {
 export { Input, type InputProps } from './components/Input/Input';
 export { Kbd, type KbdProps, type KbdSize, type KbdVariant } from './components/Kbd/Kbd';
 export { Modal, type ModalSize } from './components/Modal/Modal';
+export { NumberInput, type NumberInputProps } from './components/NumberInput/NumberInput';
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from './components/Radio/Radio';
 export { RadioCard, type RadioCardProps } from './components/RadioCard/RadioCard';
 export { ScrollShadow, type ScrollShadowProps } from './components/ScrollShadow/ScrollShadow';

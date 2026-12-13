@@ -134,10 +134,10 @@ If you only want the CSS variables without the React components, import `colorsc
 
 ---
 
-## Included Components (35)
+## Included Components (36)
 
 - **Typography**: `Heading`, `Text`, `Code`, `Kbd`
-- **Forms**: `Button`, `ToggleGroup`, `Input`, `Textarea`, `Select`, `Slider`, `Field`, `Fieldset`
+- **Forms**: `Button`, `ToggleGroup`, `Input`, `NumberInput`, `Textarea`, `Select`, `Slider`, `Field`, `Fieldset`
 - **Selection**: `Checkbox`, `RadioGroup` + `Radio`, `Switch`, `CheckboxCard`, `RadioCard`, `SwitchCard`
 - **Surfaces & Data**: `Card`, `Table` (`bordered` / `plain`), `Avatar`, `Chip`, `Separator`, `ScrollShadow`
 - **Navigation & Disclosure**: `Tabs`, `Accordion`, `Collapsible`
@@ -168,6 +168,28 @@ import { Field, Select, ToastProvider, toast } from 'colorscheme-ui';
     </Select.Root>
   </Field.Root>
 </ToastProvider>
+```
+
+### Numeric Input & Clearing
+
+`NumberInput` wraps Base UI's `NumberField` with decrement/increment stepper buttons, keyboard arrow stepping, range clamping, and an optional unit suffix (`endSlot`). Clearing the field passes `null` to `onValueChange` and `onValueCommitted` (while `0` remains a distinct numeric value), so controlled state uses `number | null` — see the live [percentage threshold example](https://externuz.github.io/colorscheme-ui/?path=/story/forms-numberinput--percentage):
+
+```tsx
+import { NumberInput } from 'colorscheme-ui';
+import { useState } from 'react';
+
+const [threshold, setThreshold] = useState<number | null>(90);
+
+<NumberInput
+  min={0}
+  max={100}
+  step={1}
+  smallStep={1}
+  endSlot="%"
+  value={threshold}
+  onValueChange={setThreshold}
+  aria-label="Threshold in percent"
+/>
 ```
 
 Need a custom theme or slight tweak? Override any CSS custom property on `:root` or define your own `[data-theme="..."]` selector — all components adapt automatically with zero JS overhead.
